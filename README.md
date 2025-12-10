@@ -1,160 +1,120 @@
-# Dewey Framework
+# Reinforcement Learning for Agentic AI Systems: Ada (Dewey Framework)
 
-An open-source, agent-based AI educational framework for creating intelligent learning tools and systems. Named after educational philosopher John Dewey, this framework orchestrates specialized AI agents to deliver personalized, interactive educational experiences across disciplines.
+![Status](https://img.shields.io/badge/Status-Complete-success)
+![Python](https://img.shields.io/badge/Python-3.13-blue)
+![Framework](https://img.shields.io/badge/Framework-Dewey-orange)
 
-## Overview
+## 📌 Project Overview
+This project implements **Ada**, an "Adaptive Tutorial Agent" based on the Humanitarians.AI **Dewey Framework**. Unlike standard rule-based educational chatbots, Ada utilizes **Reinforcement Learning (Policy Gradients / REINFORCE)** to learn optimal teaching strategies through trial-and-error interactions with a simulated student environment.
 
-The Dewey framework is an open-source platform for AI-powered educational intelligence. This experimental project creates an ecosystem of specialized educational agents orchestrated by a central coordination layer to transform learning experiences for students, educators, and professionals.
+The agent aims to balance two competing objectives:
+1.  **Maximize Knowledge Gain**: Ensuring the student actually learns the material.
+2.  **Maintain Engagement**: Preventing the student from becoming frustrated and quitting.
 
-Led by Professor Nik Bear Brown, PhD, MBA, this educational experiment emphasizes learning through building, inviting contributors to discover effective approaches through practical implementation rather than claiming definitive solutions.
+---
 
-## Agent-Based Architecture
+## 🚀 Key Features
+*   **Reinforcement Learning Brain**: Implements the REINFORCE algorithm (Monte Carlo Policy Gradient) from scratch using PyTorch. learned to optimize a complex reward function.
+*   **Custom Gymnasium Environment**: `StudentEnv` simulates realistic student dynamics, including frustration, learning curves, and topic difficulty.
+*   **Ethical Guardrails**: Includes a hard-coded safety layer that overrides the AI Model if student engagement drops below a critical threshold (Burnout Protection).
+*   **Transfer Learning**: Demonstrated capability to adapt from "Standard" students to "Difficult" students without retraining from scratch.
 
-The Dewey framework organizes specialized agents into categories, each focused on different aspects of the educational experience:
+---
 
-### 1. Content Generation Agents
-Create personalized learning materials, intelligent AI books, and dynamic educational content tailored to individual learning styles and needs.
+## 📂 Project Structure
+```
+.
+├── PROJECT_EXPLANATION.md   # Non-technical explanation script (for video)
+├── README.md                # This file
+├── TECHNICAL_REPORT.md      # Full Technical Report (Markdown)
+├── Technical_Report.docx    # Full Technical Report (MS Word)
+├── comparison_plot.png      # Plot: Ada vs Baselines
+├── learning_curve.png       # Plot: Training Performance
+├── transfer_learning_plot.png # Plot: Adaptation to Hard Students
+├── requirements.txt         # Dependencies
+├── src/
+│   ├── dewey/
+│   │   ├── agents/
+│   │   │   └── ada.py       # Ada Agent (Controller + Guardrails)
+│   │   └── envs/
+│   │       └── student_env.py # Student Simulation (Gymnasium)
+│   └── rl/
+│       └── policy_gradient.py # REINFORCE Algorithm Implementation
+└── experiments/
+    ├── train_ada.py         # Main Training Script
+    ├── compare_baselines.py # Baseline Comparison Script
+    ├── optimize_lr.py       # Hyperparameter Tuning Script
+    └── transfer_learning.py # Transfer Learning Script
+```
 
-### 2. Tutorial Agents
-Guide learners through complex topics with step-by-step explanations, Socratic questioning, and adaptive scaffolding techniques.
+---
 
-### 3. Assessment Agents
-Analyze learner performance, provide formative feedback, and adapt content difficulty based on demonstrated understanding.
+## 🛠️ Installation
 
-### 4. Simulation Agents
-Create interactive learning environments, algorithm visualizations, and scientific simulations for hands-on experiential learning.
+1.  **Clone/Download** this repository.
+2.  **Create a Virtual Environment** (Recommended):
+    ```bash
+    python3 -m venv venv
+    source venv/bin/activate
+    ```
+3.  **Install Dependencies**:
+    ```bash
+    pip install -r requirements.txt
+    ```
 
-### 5. Mentor Agents
-Provide personalized guidance, encouragement, and metacognitive support throughout the learning journey.
+---
 
-### 6. Career Development Agents
-Assist with resume optimization, mock interviews, and professional skill development for job readiness.
+## ⚡ How to Run
 
-## The Dewey Orchestration Layer
+### 1. Train the Agent (Standard)
+To train Ada from scratch for 2000 episodes:
+```bash
+python -m experiments.train_ada
+```
+*Output*: Generates `learning_curve.png` and `training_report.txt`.
 
-At the heart of the framework is the Dewey orchestration layer, which coordinates the activities of specialized agents to create cohesive educational experiences:
+### 2. Run Comparative Analysis
+To see how Ada compares against "Random" and "Heuristic" baselines:
+```bash
+python -m experiments.compare_baselines
+```
+*Output*: Generates `comparison_plot.png`.
 
-- **Cross-Agent Validation**: Ensures consistency across educational content and experiences created by different agents.
+### 3. Run Transfer Learning Experiment
+To test Ada's adaptation to "Difficult" students:
+```bash
+python -m experiments.transfer_learning
+```
+*Output*: Generates `transfer_learning_plot.png`.
 
-- **Dynamic Task Allocation**: Assigns educational tasks to specialized agents based on learner needs and educational objectives.
+---
 
-- **Learning Pathway Optimization**: Creates personalized learning journeys based on individual goals, prior knowledge, and learning styles.
+## 📊 Results Summary
 
-- **Continuous Assessment**: Monitors learner progress and adjusts content delivery in real-time based on performance and engagement.
+### Learning Performance
+The agent successfully learned to avoid "Frustration Traps" (giving hints when the student isn't ready) and maximized the use of clear explanations.
+![Learning Curve](learning_curve.png)
 
-- **Ethical Guardrails**: Maintains educational integrity by ensuring AI assists learning rather than bypassing it.
+### Comparative Analysis
+| Agent Type | Avg Prediction | Efficiency |
+| :--- | :--- | :--- |
+| Random Bot | ~15.7 | Low |
+| Heuristic Bot | ~18.5 | Medium |
+| **Ada (RL)** | **~33.7** | **High** |
 
-## Current Key Projects
+**Conclusion**: The RL approach provided a **~80% improvement** over the heuristic baseline by dynamically adjusting to specific student states rather than following a rigid rule.
 
-### Intelligent AI Books (Medhavi)
-Transforming learning through personalized conversational AI books that adapt content to individual learners. Unlike static textbooks, these AI-powered books engage in dynamic dialogue, adjusting explanations based on the learner's background, progress, and questions.
+---
 
-**Implementation Process**:
-1. Generate complete learning resources from a simple Table of Contents
-2. Integrate multimedia content including simulations, code examples, and dynamic graphs
-3. Personalize learning paths based on real-time interaction and assessment
-4. Enable professors to upload course materials for AI alignment with teaching style
+## ⚖️ Ethical Considerations
+Educational AI carries the risk of prioritizing metrics (test scores) over student well-being (mental health).
+*   **Risk**: An agent might learn that "Stress = High Performance" and relentlessly quiz a student.
+*   **Solution**: We implemented **Engagement Guardrails**. If `Engagement < 0.2`, the agent engages a "Relief Protocol" (giving the answer to reduce load), ignoring the RL policy's desire to quiz.
 
-### Botspeak
-A comprehensive program teaching people how to effectively communicate with Large Language Models (LLMs) through YouTube videos, workshops, and interactive tutorials, democratizing access to AI capabilities.
+---
 
-**Implementation Process**:
-1. Develop practical tutorials on effective prompting techniques
-2. Create hybrid learning experiences combining videos and hands-on practice
-3. Bridge the gap between technical and non-technical users
-4. Empower individuals to leverage AI capabilities through improved communication
-
-### Case Crackers
-An AI platform revolutionizing management education by generating customized case studies, simulating realistic case interviews, and providing business solution frameworks.
-
-**Implementation Process**:
-1. Generate sector-specific case studies with customizable difficulty levels
-2. Create interactive interview simulations with AI interviewer and candidate roles
-3. Provide structured business solutions with frameworks and visualizations
-4. Break down barriers to accessibility in management education
-
-### Subject-Specific Educational Chatbots
-
-The Dewey framework supports the development of specialized educational chatbots tailored to specific academic disciplines:
-
-- **Ada**: A calculus learning assistant providing step-by-step guidance through complex mathematical concepts
-- **Newton**: A physics chatbot incorporating dynamic simulations to visualize scientific principles
-- **Grace**: An algorithms chatbot that simulates computational processes with interactive visualizations
-
-### Crispus Project
-A collaborative initiative pairing recent Master's graduates with high school and undergraduate students to build AI tools that enhance learning rather than replacing homework effort.
-
-**Implementation Process**:
-1. Match mentors with students to identify educational challenges
-2. Design and build tools focusing on deeper understanding
-3. Test learning tools in real educational environments
-4. Document and share successful projects with the community
-
-## Tools Matrix
-
-| Tool Category | Core Technologies | Primary Applications | Agent Layers Served | Projects Served |
-|---------------|-------------------|----------------------|--------------------|----------------|
-| **Conversational AI** | GPT-4o, LLaMA, Claude | Intelligent books, tutoring, interview simulation | Content, Tutorial, Career | Medhavi, Botspeak, Case Crackers |
-| **Interactive Simulation** | Unity, Three.js, PyGame | Physics visualization, algorithm simulation | Simulation, Tutorial | Newton, Grace, Ada |
-| **Assessment Systems** | NLP, ML classification, Knowledge mapping | Quiz generation, progress tracking | Assessment | All educational chatbots |
-| **Content Generation** | LLMs, Stable Diffusion, MidJourney | Creating tailored learning materials | Content | Medhavi, Case Crackers |
-| **Career Development** | NLP, Resume parsing, Interview simulation | Job preparation, professional development | Career | Career tools, Case Crackers |
-| **Visualization Tools** | D3.js, Matplotlib, Manim | Educational graphics, data visualization | Content, Simulation | Newton, Grace, Case Crackers |
-| **Educational Analytics** | Learning analytics, performance prediction | Progress tracking, intervention planning | Assessment, Mentor | All projects |
-
-## Implementation Considerations
-
-### Integration Approaches
-1. **API-Based Integration**: Connects agents to existing educational tools and Learning Management Systems via RESTful APIs.
-2. **Human-in-the-Loop**: Incorporates educator oversight for content validation and pedagogical alignment.
-3. **Phased Rollout**: Starts with high-impact educational agents and scales to others as the framework matures.
-4. **Hybrid Deployment**: Supports cloud, on-premises, or hybrid environments for flexibility in educational settings.
-
-### Success Factors
-1. **Pedagogical Foundations**: Ensures educational best practices inform agent design and interaction patterns.
-2. **Ethical Guardrails**: Maintains focus on learning enhancement rather than assignment completion.
-3. **Feedback Loops**: Implements continuous improvement based on learning outcomes and user experience.
-4. **Accessibility**: Prioritizes inclusive design for learners of diverse backgrounds, abilities, and learning styles.
-
-### Socratic Teaching Emphasis
-
-The Dewey framework places special emphasis on creating and verifying educational tools that facilitate hands-on, Socratic teaching approaches. Our agents are specifically designed to:
-
-- **Ask guiding questions** rather than providing direct answers
-- **Encourage critical thinking** through carefully scaffolded challenges
-- **Personalize learning pathways** based on individual responses and understanding
-- **Verify comprehension** through strategic questioning and adaptive assessment
-- **Make educational content interactive** through simulations and visualizations
-- **Create dynamic learning environments** that respond to learner curiosity
-
-This focus on Socratic methodology ensures that our educational tools support deep understanding rather than surface-level knowledge acquisition, aligning with John Dewey's philosophy that education should be experiential and learner-centered.
-
-## Contributing to Dewey
-
-We welcome contributions from the community! The Dewey framework is an educational experiment designed to evolve through collaborative learning and development.
-
-### Develop New Agents
-Create specialized agents for novel educational applications and disciplines.
-
-### Improve Existing Agents
-Enhance the effectiveness of current educational techniques and interactions.
-
-### Benchmark Against Learning Outcomes
-Test Dewey against established educational metrics and learning objectives.
-
-### Document Best Practices
-Share what works and what doesn't in AI-enhanced education.
-
-### Integrate With Existing Systems
-Build connectors to popular Learning Management Systems and educational platforms.
-
-## Get Started
-
-Dewey provides a comprehensive framework for AI-driven educational intelligence. Explore the codebase, watch implementation demos, or join our collaborative development community.
-
-GitHub: [Dewey Framework](https://github.com/humanitarians-ai/dewey)  
-YouTube: [Dewey Playlist](https://www.youtube.com/c/humanitariansai)  
-Email: info@humanitarians.ai  
-Website: [humanitarians.ai](https://humanitarians.ai)
-
-Please like and subscribe to Humanitarians AI YouTube to follow our progress and learn more about our transformative work in educational technology.
+## 📝 Credits
+*   **Author**: Sonal Takalikar
+*   **Course**: Reinforcement Learning for Agentic AI Systems
+*   **Date**: December 2025
+*   **Framework Reference**: [Humanitarians.AI/Dewey](https://github.com/Humanitariansai/Dewey)

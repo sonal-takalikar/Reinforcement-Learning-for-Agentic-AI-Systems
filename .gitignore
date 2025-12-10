@@ -1,25 +1,44 @@
-# CakePHP 3
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
 
-/vendor/*
-/config/app.php
+# Virtual Environment
+venv/
+.venv/
+env/
 
-/tmp/cache/models/*
-!/tmp/cache/models/empty
-/tmp/cache/persistent/*
-!/tmp/cache/persistent/empty
-/tmp/cache/views/*
-!/tmp/cache/views/empty
-/tmp/sessions/*
-!/tmp/sessions/empty
-/tmp/tests/*
-!/tmp/tests/empty
+# IDEs
+.idea/
+.vscode/
+*.swp
+.DS_Store
 
-/logs/*
-!/logs/empty
+# Logs and Data
+*.log
+*.sqlite
 
-# CakePHP 2
+# Artifacts/Temp (Optional, usually we want to keep plots for submission, but exclude raw data dumps)
+# training_report.txt  (User might want to keep this, but I'll exclude if generated)
+*.pth  (Model checkpoints can be large, but these are small here. Keep them?)
 
-/app/tmp/*
-/app/Config/core.php
-/app/Config/database.php
-/vendors/*
+# Mac
+.DS_Store
